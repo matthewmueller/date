@@ -86,6 +86,12 @@ describe('hours', function() {
     assert('5/13/13' == d(date));
   });
 
+  it('accepts dotted meridiems', function() {
+    assert('15:00:00' == t(parse('at 3:00 p.m.', mon)));
+    assert('0:15:00' == t(parse('12:15 a.m.', mon)));
+    assert('17:00:00' == t(parse('5 P.M.', mon)));
+  });
+
   it('at 5pm', function() {
     var date = parse('5pm', mon);
     assert('17:00:00' == t(date));
